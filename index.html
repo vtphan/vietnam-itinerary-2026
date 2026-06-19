@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F7F1E6" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>Việt Nam 2026 · Trip Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap&subset=vietnamese,latin" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F7F1E6;        /* rice paper */
+    --paper-2:#FDFAF3;      /* card surface */
+    --ink:#2A2118;          /* lacquer ink */
+    --ink-soft:#6B5E4C;     /* muted ink */
+    --line:#E4D8C2;         /* hairline */
+    --lacquer:#A8322D;      /* sơn mài red */
+    --gold:#C2922F;         /* gold leaf */
+    --gold-soft:#E7D3A1;    /* faint thread */
+    --jade:#3E7C68;         /* completed */
+    --jade-soft:#DCE8E1;
+    --shadow:0 1px 2px rgba(42,33,24,.05), 0 6px 22px rgba(42,33,24,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #FBF6EC 0%, var(--paper) 55%) fixed;
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    overflow-x:hidden;
+    overscroll-behavior-y:none;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:0 18px calc(64px + env(safe-area-inset-bottom))}
+
+  /* ---- Hero ---- */
+  .hero{padding:54px 4px 26px;text-align:center}
+  .hero .eyebrow{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--lacquer);font-weight:600;margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;font-size:clamp(40px,11vw,64px);
+    line-height:.98;margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .hero h1 .accent{color:var(--lacquer);font-style:italic;font-weight:500}
+  .hero .sub{color:var(--ink-soft);font-size:15px;max-width:30ch;margin:0 auto}
+  .hero .sub b{color:var(--ink);font-weight:600}
+
+  /* ---- Sticky progress ---- */
+  .bar{
+    position:sticky;top:0;z-index:20;
+    margin:18px -18px 0;padding:12px 18px;
+    background:rgba(247,241,230,.86);
+    backdrop-filter:saturate(1.2) blur(10px);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;
+  }
+  .bar .label{font-family:"Spline Sans Mono",monospace;font-size:12px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .bar .label b{color:var(--lacquer)}
+  .track{flex:1;height:6px;border-radius:99px;background:var(--gold-soft);overflow:hidden}
+  .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--lacquer));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---- Controls ---- */
+  .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 4px}
+  .toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--ink-soft);user-select:none;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .toggle input{position:absolute;opacity:0;pointer-events:none}
+  .switch{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex:none}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .2s}
+  .toggle input:checked + .switch{background:var(--jade)}
+  .toggle input:checked + .switch::after{transform:translateX(16px)}
+  .toggle input:focus-visible + .switch{outline:2px solid var(--lacquer);outline-offset:2px}
+  .reset{
+    appearance:none;border:1px solid var(--line);background:var(--paper-2);
+    color:var(--ink-soft);font:inherit;font-size:13.5px;font-weight:500;
+    padding:11px 18px;min-height:44px;border-radius:99px;cursor:pointer;transition:.15s;
+    margin-left:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .reset:hover{border-color:var(--lacquer);color:var(--lacquer)}
+  .reset:focus-visible{outline:2px solid var(--lacquer);outline-offset:2px}
+
+  /* ---- Leg ---- */
+  .leg{margin-top:30px}
+  .leg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .leg-head .name{font-family:"Fraunces",serif;font-weight:600;font-size:21px;letter-spacing:-.01em}
+  .leg-head .dates{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--ink-soft);white-space:nowrap}
+  .leg-count{font-family:"Spline Sans Mono",monospace;font-size:11px;color:var(--gold);font-weight:600}
+
+  /* ---- Day ---- */
+  .day{
+    display:grid;grid-template-columns:34px 1fr;align-items:start;
+    position:relative;cursor:pointer;padding:16px 0;
+    border-bottom:1px solid var(--line);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .day:last-child{border-bottom:0}
+  .day input{position:absolute;opacity:0;pointer-events:none}
+  /* journey thread */
+  .rail{position:relative;display:flex;justify-content:center;align-self:stretch;padding-top:3px}
+  .rail::before{content:"";position:absolute;top:0;bottom:-15px;left:50%;width:2px;transform:translateX(-50%);background:var(--gold-soft)}
+  .day:last-child .rail::before{display:none}
+  .node{
+    position:relative;z-index:1;width:20px;height:20px;border-radius:50%;
+    background:var(--paper-2);border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s cubic-bezier(.2,1.4,.4,1), background .2s, border-color .2s;
+  }
+  .node svg{width:11px;height:11px;opacity:0;transform:scale(.4);transition:.2s}
+  .content{padding-left:6px}
+  .meta-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:2px}
+  .date{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.03em;color:var(--ink-soft)}
+  .place{font-family:"Fraunces",serif;font-size:15px;font-weight:600;color:var(--lacquer)}
+  .activity{font-size:15.5px;font-weight:500;color:var(--ink);transition:.2s}
+  .gloss{font-size:13px;color:var(--ink-soft);margin-top:1px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;
+    font-family:"Spline Sans Mono",monospace;font-size:11.5px;font-weight:500;
+    padding:5px 10px;border-radius:6px;border:1px solid var(--line);
+    background:var(--paper-2);color:var(--ink-soft);
+  }
+  .tag svg{width:11px;height:11px;flex:none;color:var(--gold)}
+  .tag.flight svg{color:var(--lacquer)}
+  .tag.code{
+    letter-spacing:.02em;user-select:all;flex:1 1 100%;
+    align-items:flex-start;justify-content:flex-start;
+    white-space:normal;word-break:break-word;overflow-wrap:anywhere;line-height:1.5;
+  }
+  .tag.code svg{margin-top:2px}
+
+  /* ---- Done state ---- */
+  .day.done .node{background:var(--jade);border-color:var(--jade)}
+  .day.done .node svg{opacity:1;transform:scale(1);color:#fff}
+  .day.done .rail::before{background:linear-gradient(var(--jade),var(--gold-soft))}
+  .day.done .activity{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--jade);text-decoration-thickness:1.5px}
+  .day.done .place{color:var(--ink-soft)}
+  .day.done .content{opacity:.72}
+  .day:focus-within .node{box-shadow:0 0 0 4px var(--jade-soft)}
+  .day:hover .node{transform:scale(1.12)}
+
+  .hide-done .day.done{display:none}
+
+  footer{margin-top:46px;text-align:center;color:var(--ink-soft);font-size:12.5px;line-height:1.6}
+  footer .save-note{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.02em}
+
+  /* status + refresh */
+  .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:32px;padding:4px 2px 0;font-family:"Spline Sans Mono",monospace;font-size:11.5px;color:var(--ink-soft)}
+  .status .msg{display:inline-flex;align-items:center;gap:7px}
+  .status.err .msg{color:var(--lacquer)}
+  .spin{width:13px;height:13px;border-radius:50%;border:2px solid var(--gold-soft);border-top-color:var(--lacquer);animation:spin .7s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .refresh{appearance:none;border:0;background:none;color:var(--lacquer);font-family:"Spline Sans Mono",monospace;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:8px 6px;margin:-6px 0 -6px auto;min-height:36px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .refresh svg{width:13px;height:13px}
+  .refresh:active{opacity:.55}
+
+  .leg-head .label-sub{font-family:"Spline Sans Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin-top:3px;opacity:.85}
+
+  /* skeleton loader */
+  .sk{display:grid;grid-template-columns:34px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+  .sk .dotk{width:20px;height:20px;border-radius:50%;background:var(--gold-soft);justify-self:center;opacity:.55}
+  .sk .lines{display:flex;flex-direction:column;gap:9px;padding-left:6px;padding-top:1px}
+  .sk .ln{height:11px;border-radius:5px;background:linear-gradient(90deg,var(--gold-soft),#efe3c8,var(--gold-soft));background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+  .sk .ln.s{width:42%}.sk .ln.m{width:74%}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  /* error / empty state */
+  .state-msg{text-align:center;padding:44px 16px}
+  .state-msg h3{font-family:"Fraunces",serif;font-weight:600;color:var(--ink);font-size:20px;margin:0 0 8px}
+  .state-msg p{color:var(--ink-soft);font-size:14px;margin:0 auto 18px;max-width:36ch;line-height:1.55}
+  .state-msg .retry{appearance:none;border:1px solid var(--lacquer);background:var(--lacquer);color:#fff;font:inherit;font-weight:600;font-size:14.5px;padding:11px 24px;border-radius:99px;cursor:pointer;min-height:46px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .state-msg .retry:active{opacity:.85}
+
+  @media (max-width:480px){
+    .wrap{padding-left:16px;padding-right:16px}
+    .bar{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;gap:10px}
+    .leg-head .name{font-size:19px}
+    .leg-head .dates{font-size:10.5px}
+    .hero{padding:38px 4px 18px}
+    .hero .sub{font-size:14.5px}
+    .day{grid-template-columns:30px 1fr}
+    .activity{font-size:15px}
+    .place{font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Hành trình · Summer 2026</div>
+    <h1>Việt&nbsp;Nam<br><span class="accent">&amp; Tokyo</span></h1>
+    <p class="sub"><b>26 June → 29 July</b> · a homecoming across 34 days, north to south, with a detour through Japan.</p>
+  </header>
+
+  <div class="bar">
+    <span class="label"><b id="doneCount">0</b> / <span id="totalCount">34</span> days</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="label" id="pct">0%</span>
+  </div>
+
+  <div class="controls">
+    <label class="toggle">
+      <input type="checkbox" id="hideToggle" />
+      <span class="switch"></span>
+      Hide finished days
+    </label>
+    <button class="reset" id="resetBtn">Reset all</button>
+  </div>
+
+  <div class="status" id="status" aria-live="polite"></div>
+
+  <main id="list"></main>
+
+  <footer>
+    <p class="save-note" id="saveNote">Your ticks are saved on this device.</p>
+    <p>Live from the shared trip sheet — when the plan changes, this updates. Needs internet to refresh; your ticks stay on your own device.</p>
+  </footer>
+</div>
+
+<script>
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>',
+  flight:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
+  stay:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h10a4 4 0 0 1 4 4v5"/><path d="M3 14h18"/><path d="M3 18h18"/><path d="M7 9V6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3"/></svg>',
+  code:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>'
+};
+
+/* ---- Live data source ---- */
+const SHEET_ID   = '1ZQFHVk0kQu-pNeCR_d-VURQn1uqJuf3ORUIz2SlpNX8';
+const SHEET_NAME = 'Trip details';   // the tab to read; rename here if the tab is renamed
+const DEFAULT_YEAR = 2026;           // used only if a date cell has no year
+
+const KEY   = 'vntrip2026.v2';      // checked-state (keyed by date so it survives sheet edits)
+const CACHE = 'vntrip2026.cache';   // last good copy of the sheet for offline use
+let state = { checked:{}, hideDone:false };
+let storageOK = true;
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); }
+catch(e){ storageOK = false; }
+function save(){
+  if (!storageOK) return;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ storageOK = false; updateSaveNote(); }
+}
+
+let DATA = [];        // parsed day rows
+let SECTIONS = [];     // grouped by column A (Date Range)
+let lastUpdated = 0;
+let lastTry = 0;
+let loading = false;
+
+/* ---- helpers ---- */
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stripZ = s => String(s==null?'':s).replace(/[\u200B-\u200D\uFEFF\u00AD]/g,'').trim();
+const pad = n => String(n).padStart(2,'0');
+const isTime = s => /^\s*\d{1,2}(:\d{2})?\s*(am|pm)?\s*$/i.test(s||'');
+
+function cellStr(c){ if(!c) return ''; const v = (c.f!=null)?c.f:c.v; return stripZ(v); }
+function parseDate(c){
+  if(!c) return null;
+  if(typeof c.v === 'string'){ const m=c.v.match(/^Date\((\d+),(\d+),(\d+)/); if(m) return {y:+m[1], m:+m[2], d:+m[3]}; }
+  if(c.v instanceof Date) return {y:c.v.getFullYear(), m:c.v.getMonth(), d:c.v.getDate()};
+  const s = stripZ(c.f!=null?c.f:c.v);
+  let m = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+  if(m){ let y=m[3]?+m[3]:DEFAULT_YEAR; if(y<100) y+=2000; return {y, m:(+m[1])-1, d:+m[2]}; }
+  const dt = new Date(s); if(!isNaN(dt)) return {y:dt.getFullYear(), m:dt.getMonth(), d:dt.getDate()};
+  return null;
+}
+const iso = d => `${d.y}-${pad(d.m+1)}-${pad(d.d)}`;
+const jsDate = d => new Date(d.y, d.m, d.d);
+const fmtDate = d => { const t=jsDate(d); return `${t.toLocaleDateString('en-US',{weekday:'short'})} · ${t.toLocaleDateString('en-US',{month:'short'})} ${d.d}`; };
+const shortDate = d => { const t=jsDate(d); return `${t.toLocaleDateString('en-US',{month:'short'})} ${d.d}`; };
+const monthName = d => jsDate(d).toLocaleDateString('en-US',{month:'long', year:'numeric'});
+
+function colMap(cols){ const m={}; (cols||[]).forEach((c,i)=>{ if(c&&c.label){ const k=c.label.trim().toLowerCase(); if(!(k in m)) m[k]=i; } }); return m; }
+function pick(m, names, fb){ for(const n of names){ if(n in m) return m[n]; } return fb; }
+
+function parseTable(table){
+  const m = colMap(table.cols);
+  const ci = {
+    range:  pick(m,['date range'],0),
+    date:   pick(m,['date'],1),
+    loc:    pick(m,['location'],2),
+    act:    pick(m,['activity'],3),
+    take:   pick(m,['take off time','takeoff','departure time'],4),
+    arr:    pick(m,['arrival time','arrive time'],5),
+    bsite:  pick(m,['booking site'],6),
+    bnum:   pick(m,['booking number'],7),
+    flight: pick(m,['flight reservation','flight'],8),
+    hotel:  pick(m,['hotel','stay'],9),
+  };
+  const out=[]; let section=null; const seen={};
+  (table.rows||[]).forEach(r=>{
+    const c = r.c||[];
+    const rl = cellStr(c[ci.range]); if(rl) section = rl;   // column A starts/continues a section
+    const d = parseDate(c[ci.date]); if(!d) return;          // skip rows without a real date
+    const base = iso(d); seen[base] = (seen[base]||0)+1;
+    const uid = seen[base]===1 ? base : `${base}#${seen[base]}`;
+    out.push({
+      d, uid, section,
+      loc:    cellStr(c[ci.loc]),
+      act:    cellStr(c[ci.act]),
+      take:   cellStr(c[ci.take]),
+      arr:    cellStr(c[ci.arr]),
+      bsite:  cellStr(c[ci.bsite]),
+      bnum:   cellStr(c[ci.bnum]),
+      flight: cellStr(c[ci.flight]),
+      hotel:  cellStr(c[ci.hotel]),
+    });
+  });
+  return out;
+}
+
+function groupSections(days){
+  const anyLabel = days.some(x=>x.section);
+  const groups=[]; let cur=null;
+  days.forEach(x=>{
+    const key = anyLabel ? (x.section||'Itinerary') : monthName(x.d);
+    if(!cur || cur.key!==key){ cur={key, title:key, days:[]}; groups.push(cur); }
+    cur.days.push(x);
+  });
+  return groups;
+}
+
+function tag(cls, icon, text){ return `<span class="tag ${cls}">${icon}${text}</span>`; }
+
+/* ---- render ---- */
+function renderList(){
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  SECTIONS.forEach(sec=>{
+    const days = sec.days;
+    const doneN = days.filter(x=>state.checked[x.uid]).length;
+    const span = days.length===1 ? shortDate(days[0].d)
+               : `${shortDate(days[0].d)} – ${shortDate(days[days.length-1].d)}`;
+    const el = document.createElement('section');
+    el.className = 'leg';
+    el.innerHTML = `
+      <div class="leg-head">
+        <div><div class="name">${esc(sec.title)}</div><div class="label-sub">${span}</div></div>
+        <div style="text-align:right"><div class="leg-count">${doneN}/${days.length} done</div></div>
+      </div>`;
+    days.forEach(x=>{
+      const done = !!state.checked[x.uid];
+      const tags = [];
+      if(x.flight) tags.push(tag('flight', ICON.flight, esc(x.flight)));
+      const tm = [x.take, x.arr].filter(v=>isTime(v));
+      if(tm.length) tags.push(tag('time', ICON.clock, esc(tm.join(' → '))));
+      if(x.hotel) tags.push(tag('stay', ICON.stay, esc(x.hotel)));
+      const bk = [x.bsite, x.bnum].filter(Boolean).join(' · ');
+      if(bk) tags.push(tag('code', ICON.code, esc(bk)));
+
+      const label = document.createElement('label');
+      label.className = 'day' + (done?' done':'');
+      label.innerHTML = `
+        <input type="checkbox" ${done?'checked':''} aria-label="${esc(fmtDate(x.d))} ${esc(x.act||x.loc)}">
+        <span class="rail"><span class="node" aria-hidden="true">${ICON.check}</span></span>
+        <div class="content">
+          <div class="meta-top"><span class="date">${esc(fmtDate(x.d))}</span>${x.loc?`<span class="place">${esc(x.loc)}</span>`:''}</div>
+          ${x.act?`<div class="activity">${esc(x.act)}</div>`:''}
+          ${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
+        </div>`;
+      label.querySelector('input').addEventListener('change', e=>{
+        if(e.target.checked) state.checked[x.uid]=true; else delete state.checked[x.uid];
+        save();
+        label.classList.toggle('done', e.target.checked);
+        updateProgress();
+        renderList();
+      });
+      el.appendChild(label);
+    });
+    list.appendChild(el);
+  });
+  list.classList.toggle('hide-done', state.hideDone);
+}
+
+function updateProgress(){
+  const total = DATA.length;
+  const done  = DATA.filter(x=>state.checked[x.uid]).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('totalCount').textContent = total || '—';
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+}
+
+function showSkeleton(){
+  const list = document.getElementById('list');
+  let html = '';
+  for(let i=0;i<6;i++) html += `<div class="sk"><span class="dotk"></span><div class="lines"><span class="ln s"></span><span class="ln m"></span></div></div>`;
+  list.className = '';
+  list.innerHTML = html;
+}
+
+function errorState(err){
+  const reason = (err && err.message==='empty') ? 'The sheet loaded but had no dated rows.'
+    : 'If you’re viewing this inside the Claude chat, the preview blocks outside requests — download the file or open the hosted link and it’ll load. Otherwise, check that the sheet is shared as “anyone with the link can view,” and that you’re online.';
+  document.getElementById('list').innerHTML = `
+    <div class="state-msg">
+      <h3>Couldn’t load the itinerary</h3>
+      <p>${esc(reason)}</p>
+      <button class="retry" id="retryBtn">Try again</button>
+    </div>`;
+  const b = document.getElementById('retryBtn');
+  if(b) b.addEventListener('click', ()=>load({user:true}));
+}
+
+function renderStatus(mode){
+  const el = document.getElementById('status');
+  el.className = 'status' + (mode==='error' ? ' err' : '');
+  const time = lastUpdated ? new Date(lastUpdated).toLocaleTimeString('en-US',{hour:'numeric', minute:'2-digit'}) : '';
+  const refreshBtn = `<button class="refresh" id="refreshBtn">${ICON.refresh}Refresh</button>`;
+  if(mode==='loading'){
+    el.innerHTML = `<span class="msg"><span class="spin"></span>Loading itinerary…</span>`;
+    return;
+  }
+  if(mode==='ok')    el.innerHTML = `<span class="msg">Updated ${time}</span>${refreshBtn}`;
+  if(mode==='cache') el.innerHTML = `<span class="msg">Saved copy${time?` · from ${time}`:''} — couldn’t reach the sheet</span>${refreshBtn}`;
+  if(mode==='error') el.innerHTML = `<span class="msg">Offline or unreachable</span>${refreshBtn}`;
+  const r = document.getElementById('refreshBtn');
+  if(r) r.addEventListener('click', ()=>load({user:true}));
+}
+
+/* ---- fetch (JSONP — avoids CORS, works from a downloaded/hosted file) ---- */
+function jsonpFetch(useName, timeoutMs){
+  return new Promise((resolve, reject)=>{
+    const cb = '__vntrip_cb_' + Date.now() + '_' + Math.floor(Math.random()*1e6);
+    let done = false, script;
+    const cleanup = ()=>{
+      try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+      if(script && script.parentNode) script.parentNode.removeChild(script);
+      clearTimeout(timer);
+    };
+    const timer = setTimeout(()=>{ if(done) return; done=true; cleanup(); reject(new Error('timeout')); }, timeoutMs||12000);
+    window[cb] = (resp)=>{
+      if(done) return; done = true; cleanup();
+      if(!resp || resp.status==='error' || !resp.table || !resp.table.rows){
+        reject(new Error((resp && resp.errors && resp.errors[0] && resp.errors[0].detailed_message) || 'sheet error'));
+        return;
+      }
+      resolve(resp.table);
+    };
+    let url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1`;
+    if(useName) url += `&sheet=${encodeURIComponent(SHEET_NAME)}`;
+    url += `&_=${Date.now()}`;
+    script = document.createElement('script');
+    script.src = url;
+    script.async = true;
+    script.onerror = ()=>{ if(done) return; done=true; cleanup(); reject(new Error('network')); };
+    document.head.appendChild(script);
+  });
+}
+async function fetchTable(){
+  try { return await jsonpFetch(true); }       // by tab name
+  catch(e){ return await jsonpFetch(false); }  // fall back to first tab
+}
+
+async function load(opts){
+  if(loading) return;
+  loading = true; lastTry = Date.now();
+  const quiet = opts && opts.quiet && DATA.length;
+  if(!quiet){ showSkeleton(); renderStatus('loading'); }
+  try {
+    const table = await fetchTable();
+    const days = parseTable(table);
+    if(!days.length) throw new Error('empty');
+    DATA = days; SECTIONS = groupSections(days);
+    try { localStorage.setItem(CACHE, JSON.stringify({table, at:Date.now()})); } catch(e){}
+    lastUpdated = Date.now();
+    renderList(); updateProgress(); renderStatus('ok');
+  } catch(err){
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE)); } catch(e){}
+    if(cached && cached.table){
+      const days = parseTable(cached.table);
+      DATA = days; SECTIONS = groupSections(days); lastUpdated = cached.at || 0;
+      renderList(); updateProgress(); renderStatus('cache');
+    } else {
+      DATA = []; SECTIONS = []; updateProgress(); errorState(err); renderStatus('error');
+    }
+  } finally {
+    loading = false;
+  }
+}
+
+function updateSaveNote(){
+  const el = document.getElementById('saveNote');
+  if (storageOK) el.textContent = 'Your ticks are saved on this device.';
+  else el.textContent = 'Heads up: saving is blocked here — ticks last for this session only. Download the file and open it to keep progress.';
+}
+
+/* ---- controls ---- */
+const hideToggle = document.getElementById('hideToggle');
+hideToggle.checked = state.hideDone;
+hideToggle.addEventListener('change', ()=>{
+  state.hideDone = hideToggle.checked;
+  save();
+  document.getElementById('list').classList.toggle('hide-done', state.hideDone);
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('Clear every tick and start fresh?')){
+    state.checked = {};
+    save(); renderList(); updateProgress();
+  }
+});
+
+// refresh when the user returns to the tab (so a sheet edit shows up)
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden && Date.now()-lastTry > 30000) load({quiet:true});
+});
+window.addEventListener('online', ()=>load({quiet:true}));
+
+updateSaveNote();
+load();
+</script>
+</body>
+</html>
