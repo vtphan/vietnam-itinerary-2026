@@ -153,6 +153,8 @@
 
   footer{margin-top:46px;text-align:center;color:var(--ink-soft);font-size:12.5px;line-height:1.6}
   footer .save-note{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.02em}
+  footer .sheet-link{color:var(--lacquer);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--lacquer) 35%,transparent);padding-bottom:1px}
+  footer .sheet-link:hover{border-bottom-color:var(--lacquer)}
 
   /* status + refresh */
   .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:32px;padding:4px 2px 0;font-family:"Spline Sans Mono",monospace;font-size:11.5px;color:var(--ink-soft)}
@@ -228,6 +230,7 @@
   <footer>
     <p class="save-note" id="saveNote">Your ticks are saved on this device.</p>
     <p>Live from the shared trip sheet — when the plan changes, this updates. Needs internet to refresh; your ticks stay on your own device.</p>
+    <p><a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1ZQFHVk0kQu-pNeCR_d-VURQn1uqJuf3ORUIz2SlpNX8/edit" target="_blank" rel="noopener">Edit the trip sheet →</a><br><span class="save-note">Anyone with edit access can change the plan here; this page picks it up on the next refresh.</span></p>
   </footer>
 </div>
 
